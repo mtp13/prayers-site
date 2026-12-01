@@ -24,7 +24,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@fontsource-variable/lora": "^5.3.0",
     "astro": "^7.4.13",
-    "marked": "^18.1.2"
+    "marked": "^18.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
