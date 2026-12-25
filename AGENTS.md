@@ -97,8 +97,9 @@ this repo. `CLAUDE.md` and `GEMINI.md` just import this file, so edit this one.
   tests, `astro build`, html-validate on `dist/**/*.html`, the CSP check, then a
   linkinator crawl of the built site. Run it before every commit.
 - Unit tests live in `tests/*.test.ts` and cover the logic in `src/lib` (mystery
-  steps, the weekday-to-set map, section counts, labels, collection sorting and
-  the footnote plugin). Add or update them when you change `src/lib`.
+  steps, the weekday-to-set map, labels, collection sorting and the footnote
+  plugin); the build checks the mystery sections. Add or update them when you
+  change `src/lib`.
 - They use **Vitest through Astro's `getViteConfig`** (`vitest.config.ts`), not
   `node --test`: this is a deliberate exception to the tic-tac-toe standard,
   because `src/lib/rosary-mysteries.ts` uses Vite's `import.meta.glob` and
@@ -183,8 +184,7 @@ this repo. `CLAUDE.md` and `GEMINI.md` just import this file, so edit this one.
   would still deploy) and keep the explicit `"master": true` (Vercel deploys a
   branch if any matching rule is `true`, so `master` still deploys). This only
   blocks Git-triggered deployments: CLI `vercel` deploys and deploy hooks still
-  count. `tests/vercel-config.test.ts` guards this. Headers can only be checked
-  with `curl` against production after merging.
+  count. Headers can only be checked with `curl` against production after merging.
 - **To opt a branch into a Vercel preview,** add it to that branch's own
   `vercel.json`, because the rule is read per branch:
   `{"master": true, "feat/x": true, "**": false}`. Pushing the branch then

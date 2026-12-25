@@ -74,15 +74,11 @@ export const mysterySets: Record<MysterySetSlug, MysterySetMeta> = {
   },
 };
 
-export const dayToMysterySet: Record<number, MysterySetSlug> = {
-  0: 'glorious_mysteries',
-  1: 'joyful_mysteries',
-  2: 'sorrowful_mysteries',
-  3: 'glorious_mysteries',
-  4: 'luminous_mysteries',
-  5: 'sorrowful_mysteries',
-  6: 'joyful_mysteries',
-};
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+export const dayToMysterySet: Record<number, MysterySetSlug> = Object.fromEntries(
+  mysterySetOrder.flatMap((slug) => mysterySets[slug].days.map((day) => [weekdays.indexOf(day), slug])),
+);
 
 const mysterySources = import.meta.glob('../content/mysteries/*.md', {
   query: '?raw',
