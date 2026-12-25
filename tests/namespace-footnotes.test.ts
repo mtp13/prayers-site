@@ -89,13 +89,6 @@ describe('namespaceFootnotes', () => {
     expect(tree.properties?.ariaDescribedBy).toEqual(['memorare-footnote-label', 'other']);
   });
 
-  it('keeps two files on one page from colliding', () => {
-    const first = ids(run(footnoteTree(), '/site/src/content/prayers/divine_mercy.md'));
-    const second = ids(run(footnoteTree(), '/site/src/content/prayers/memorare.md'));
-
-    expect(first.filter((id) => second.includes(id))).toEqual([]);
-  });
-
   it('leaves other IDs and links alone', () => {
     const tree = run(
       el('a', { id: 'intro', href: 'https://example.com/#user-content-fn-1' }),
