@@ -726,6 +726,12 @@ button:focus-visible {
 .artwork-dialog[data-commentary='on'] .artwork-dialog-body {
   overflow-y: auto;
 }
+.artwork-dialog[data-commentary='on'] .artwork-dialog-stage {
+  flex: 0 0 auto;
+}
+.artwork-dialog[data-commentary='on'] .artwork-dialog-commentary {
+  flex: 0 0 auto;
+}
 .artwork-dialog-stage {
   display: flex;
   flex: 1 1 auto;
@@ -778,6 +784,8 @@ button:focus-visible {
   :root[data-artwork='on'] .mystery-artwork-panel {
     position: sticky;
     top: 1.5rem;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
     margin-bottom: 0;
   }
   .artwork-dialog[data-commentary='on'] .artwork-dialog-body {

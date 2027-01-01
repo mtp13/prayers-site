@@ -82,7 +82,7 @@ export const mysteryArtworkMeta: Record<string, MysteryArtworkMeta> = {
     alt: 'Painting by Gerard van Honthorst showing Mary, Joseph, and shepherds gathered in wonder around the infant Jesus, whose glow illuminates their faces',
     commentary: {
       quote:
-        'The child seems to be the source of the light. That is in accordance with John\'s statement about Christ being "the true Light" (John 1:9) and Jesus\' claim "I am the light of the world" (John 8:12 and John 9:5).',
+        'The child seems to be the source of the light. That is in accordance with John’s statement about Christ being “the true Light” (John 1:9) and Jesus’ claim “I am the light of the world” (John 8:12 and John 9:5).',
       notes: [
         'Using Caravaggio-style chiaroscuro, Honthorst leaves the surroundings dark so the viewer’s eye goes straight to the glowing infant.',
         'The light from the Christ Child illuminates the faces of Mary, Joseph, and the shepherds gathered close around the manger.',
@@ -182,7 +182,7 @@ export const mysteryArtworkMeta: Record<string, MysteryArtworkMeta> = {
     alt: 'Painting by Titian showing Roman soldiers pressing a crown of thorns onto the head of Christ seated on stone steps',
     commentary: {
       quote:
-        "Using sticks men place the crown of thorns on Jesus' head. They then turn it till he bleeds. They also put a reed in his hands. The statue of emperor Tiberius suggests that it all happened with Roman approval.",
+        'Using sticks men place the crown of thorns on Jesus’ head. They then turn it till he bleeds. They also put a reed in his hands. The statue of emperor Tiberius suggests that it all happened with Roman approval.',
       notes: [
         'The crossed staves pressing down on the crown make the physical cruelty of Mark 15:17 impossible to look away from.',
         'The bust of Emperor Tiberius above the doorway ties the mockery directly to Roman imperial authority.',
@@ -328,14 +328,14 @@ export const mysteryArtworkMeta: Record<string, MysteryArtworkMeta> = {
     alt: 'Painting by Diego Velázquez showing God the Father, Christ, and the dove of the Holy Spirit placing a crown of roses upon the Virgin Mary',
     commentary: {
       quote:
-        "Colors matter in Catholic art. The robes of Christ and God the Father are royal purple, while their lighter-colored, nearly red mantles highlight Christ's suffering for our redemption.",
+        'Colors matter in Catholic art. The robes of Christ and God the Father are royal purple, while their lighter-colored, nearly red mantles highlight Christ’s suffering for our redemption.',
       notes: [
         'The three Persons of the Holy Trinity form a triangle around Mary, placing her at the center of the heavenly coronation.',
         'Mary’s inner garment echoes the royal colors of the Father and Son, while her deep blue mantle signifies her purity and immaculately conceived human nature.',
         'Christ holds a scepter as King and Judge, while Mary’s serene, humble expression shows her quiet acceptance of the divine will.',
       ],
       source: {
-        title: "Diego Velázquez's Coronation of the Virgin",
+        title: 'Diego Velázquez’s Coronation of the Virgin',
         publication: 'The Catholic Company',
         url: 'https://www.catholiccompany.com/pages/art-commentary/diego-velazquezs-coronation-of-the-virgin',
       },
@@ -348,7 +348,7 @@ export const mysteryArtworkMeta: Record<string, MysteryArtworkMeta> = {
     alt: 'Painting by Verrocchio and Leonardo da Vinci showing John the Baptist pouring water over Jesus in the Jordan River as the dove descends and two angels kneel nearby',
     commentary: {
       quote:
-        'St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] ("Behold the Lamb of God who takes away the sin of the world." Gospel according to John 1, 29).',
+        'St John the Baptist is holding a slender cross and a scroll inscribed with the announcement of the Saviour’s advent: ECCE AGNUS DEI [QUI TOLLIT PECCATA MUNDI] (“Behold the Lamb of God who takes away the sin of the world.” Gospel according to John 1, 29).',
       notes: [
         'John pours water from a bowl over Christ’s head in the Jordan while holding a slender cross that points ahead to the Passion.',
         'Above, the hands of God the Father and the descending dove of the Holy Spirit mark the Trinitarian revelation of the Son.',

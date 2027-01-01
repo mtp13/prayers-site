@@ -20,6 +20,7 @@ const { commentary } = Astro.props;
   — {commentary.source.author && `${commentary.source.author}, `}
   <a href={commentary.source.url} target="_blank" rel="noopener noreferrer">
     {commentary.source.title}
+    <span class="visually-hidden"> (opens in new tab)</span>
   </a>{' '}
   ({commentary.source.publication})
 </p>
