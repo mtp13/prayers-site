@@ -128,9 +128,36 @@ test('sacred artwork toggles, persists across mysteries, and opens full screen',
   });
   expect(loaded).toBe(true);
 
+  const commentaryToggle = page.locator('[data-commentary-toggle]');
+  const commentary = page.locator('#artwork-commentary');
+  await expect(commentaryToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(commentary).toBeHidden();
+  await commentaryToggle.click();
+  await expect(commentaryToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(commentary).toBeVisible();
+  await expect(commentary.locator('.artwork-commentary-quote')).toBeVisible();
+  await expect(commentary.locator('.artwork-commentary-notes li').first()).toBeVisible();
+  await expect(commentary.locator('.artwork-commentary-source a')).toHaveAttribute('href', /^https:\/\//);
+  await commentaryToggle.click();
+  await expect(commentaryToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(commentary).toBeHidden();
+
   await page.locator('[data-artwork-open]').click();
   const dialog = page.locator('#artwork-dialog');
   await expect(dialog).toBeVisible();
+
+  const dialogCommentaryToggle = dialog.locator('[data-dialog-commentary-toggle]');
+  const dialogCommentary = dialog.locator('#artwork-dialog-commentary');
+  await expect(dialogCommentaryToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(dialogCommentary).toBeHidden();
+  await dialogCommentaryToggle.click();
+  await expect(dialogCommentaryToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(dialogCommentary).toBeVisible();
+  await expect(dialog.locator('.artwork-dialog-stage img')).toBeVisible();
+  await dialogCommentaryToggle.click();
+  await expect(dialogCommentaryToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(dialogCommentary).toBeHidden();
+
   await dialog.locator('[data-artwork-close]').click();
   await expect(dialog).toBeHidden();
 

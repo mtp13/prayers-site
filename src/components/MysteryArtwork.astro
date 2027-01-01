@@ -1,4 +1,5 @@
 ---
+import ArtworkCommentaryBody from './ArtworkCommentaryBody.astro';
 import type { MysteryArtwork } from '../lib/mystery-artwork';
 
 interface Props {
@@ -23,12 +24,43 @@ const { artwork, mysteryTitle } = Astro.props;
       <span class="visually-hidden">View full screen</span>
     </button>
     <figcaption class="artwork-caption">
-      <span class="artwork-credit">
-        <em>{artwork.title}</em>, {artwork.artist} ({artwork.year})
-      </span>
-      <span class="artwork-hint">Select image to enlarge</span>
+      <div class="artwork-caption-row">
+        <div class="artwork-caption-text">
+          <span class="artwork-credit">
+            <em>{artwork.title}</em>, {artwork.artist} ({artwork.year})
+          </span>
+          <span class="artwork-hint">Select image to enlarge</span>
+        </div>
+        <button
+          type="button"
+          class="artwork-info-toggle"
+          data-commentary-toggle
+          aria-expanded="false"
+          aria-controls="artwork-commentary"
+          aria-label="About this artwork"
+        >
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
     </figcaption>
   </figure>
+  <section class="artwork-commentary" id="artwork-commentary" aria-label="Artwork commentary" hidden>
+    <ArtworkCommentaryBody commentary={artwork.commentary} />
+  </section>
 </aside>
 
 <dialog class="artwork-dialog" id="artwork-dialog" aria-labelledby="artwork-dialog-title">
@@ -37,19 +69,50 @@ const { artwork, mysteryTitle } = Astro.props;
       <h2 id="artwork-dialog-title" tabindex="-1">
         {mysteryTitle}
       </h2>
-      <button type="button" class="artwork-dialog-close" data-artwork-close>
-        Close
-      </button>
+      <div class="artwork-dialog-actions">
+        <button
+          type="button"
+          class="artwork-info-toggle"
+          data-dialog-commentary-toggle
+          aria-expanded="false"
+          aria-controls="artwork-dialog-commentary"
+          aria-label="About this artwork"
+        >
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+        <button type="button" class="artwork-dialog-close" data-artwork-close>
+          Close
+        </button>
+      </div>
     </div>
-    <div class="artwork-dialog-stage">
-      <img
-        src={artwork.src}
-        width={artwork.width}
-        height={artwork.height}
-        alt={artwork.alt}
-        loading="lazy"
-        decoding="async"
-      />
+    <div class="artwork-dialog-body">
+      <div class="artwork-dialog-stage">
+        <img
+          src={artwork.src}
+          width={artwork.width}
+          height={artwork.height}
+          alt={artwork.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <aside class="artwork-dialog-commentary" id="artwork-dialog-commentary" aria-label="Artwork commentary" hidden>
+        <ArtworkCommentaryBody commentary={artwork.commentary} />
+      </aside>
     </div>
     <p class="artwork-dialog-caption">
       <em>{artwork.title}</em>, {artwork.artist} ({artwork.year})
@@ -99,9 +162,21 @@ const { artwork, mysteryTitle } = Astro.props;
     });
   }
 
+  const commentaryBtn = document.querySelector<HTMLButtonElement>('[data-commentary-toggle]');
+  const commentaryPanel = document.getElementById('artwork-commentary');
+
+  commentaryBtn?.addEventListener('click', () => {
+    if (!commentaryPanel) return;
+    const expand = commentaryPanel.hidden;
+    commentaryPanel.hidden = !expand;
+    commentaryBtn.setAttribute('aria-expanded', String(expand));
+  });
+
   const dialog = document.getElementById('artwork-dialog') as HTMLDialogElement | null;
   const openBtn = document.querySelector<HTMLButtonElement>('[data-artwork-open]');
   const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-artwork-close]');
+  const dialogCommentaryBtn = dialog?.querySelector<HTMLButtonElement>('[data-dialog-commentary-toggle]');
+  const dialogCommentaryPanel = document.getElementById('artwork-dialog-commentary');
 
   if (dialog) {
     openBtn?.addEventListener('click', () => {
@@ -111,6 +186,14 @@ const { artwork, mysteryTitle } = Astro.props;
     closeBtn?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
+    });
+    dialogCommentaryBtn?.addEventListener('click', () => {
+      if (!dialogCommentaryPanel) return;
+      const expand = dialogCommentaryPanel.hidden;
+      dialogCommentaryPanel.hidden = !expand;
+      dialogCommentaryBtn.setAttribute('aria-expanded', String(expand));
+      if (expand) dialog.dataset.commentary = 'on';
+      else delete dialog.dataset.commentary;
     });
   }
 </script>

@@ -48,8 +48,16 @@ for (const { name, colorScheme, saved } of themes) {
       await page.locator(control).click();
       await expectNoViolations(page);
 
+      await page.locator('[data-commentary-toggle]').click();
+      await expect(page.locator('#artwork-commentary')).toBeVisible();
+      await expectNoViolations(page);
+
       await page.locator('[data-artwork-open]').click();
       await expect(page.locator('#artwork-dialog')).toBeVisible();
+      await expectNoViolations(page);
+
+      await page.locator('[data-dialog-commentary-toggle]').click();
+      await expect(page.locator('#artwork-dialog-commentary')).toBeVisible();
       await expectNoViolations(page);
     });
 

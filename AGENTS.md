@@ -41,10 +41,12 @@ this repo. `CLAUDE.md` and `GEMINI.md` just import this file, so edit this one.
 - Mystery and prayer pages share `src/components/PageNav.astro`: a previous/next
   bar pinned to the bottom of the screen that also handles swipe navigation.
 - Sacred artwork for each mystery lives in `src/assets/artwork/<slug>.webp`
-  with metadata in `src/lib/mystery-artwork.ts`, rendered by
-  `src/components/MysteryArtwork.astro` (off by default; side-by-side split view
-  on wide screens, Scripture/Artwork toggle on narrow screens, plus a full-screen
-  `<dialog>`).
+  with metadata and sourced commentary in `src/lib/mystery-artwork.ts`, rendered
+  by `src/components/MysteryArtwork.astro` and
+  `src/components/ArtworkCommentaryBody.astro` (off by default; side-by-side
+  split view on wide screens, Scripture/Artwork toggle on narrow screens, a
+  full-screen `<dialog>`, and a circled `i` button toggling sourced art
+  commentary inline and in the dialog).
 - If you rename a content file, add a redirect for the old URL in
   `astro.config.mjs`.
 
@@ -110,12 +112,13 @@ this repo. `CLAUDE.md` and `GEMINI.md` just import this file, so edit this one.
   through a set, swipe (touch projects only), the menu overlay and its scroll
   lock, Escape and focus return, Appearance (Light/Dark/Auto, persistence,
   following the system), the decade's expandable prayers, the sacred artwork
-  toggle (persisted across mysteries) and full-screen dialog, the old-URL
-  redirects and the 404 page. `e2e/accessibility.spec.ts` runs axe on home, a
-  prayer page, a mystery step (with prayers expanded, artwork shown, and the
-  full-screen dialog open), the open menu and the 404 page in light and dark, reached both
-  through the system setting and an explicit choice; expect zero violations,
-  with no rules disabled.
+  toggle (persisted across mysteries), artwork commentary toggle (inline and
+  inside the dialog), and full-screen dialog, the old-URL redirects and the 404
+  page. `e2e/accessibility.spec.ts` runs axe on home, a prayer page, a mystery
+  step (with prayers expanded, artwork and commentary shown, and the full-screen
+  dialog open with commentary), the open menu and the 404 page in light and dark,
+  reached both through the system setting and an explicit choice; expect zero
+  violations, with no rules disabled.
 - Every E2E test imports `test` from `e2e/harness.ts`, which serves each page
   with the `vercel.json` headers (including the CSP) and fails the test on any
   `console.error`, uncaught page error or CSP violation. A test that expects a
