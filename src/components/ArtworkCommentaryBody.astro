@@ -1,0 +1,25 @@
+---
+import type { ArtworkCommentary } from '../lib/mystery-artwork';
+
+interface Props {
+  commentary: ArtworkCommentary;
+}
+
+const { commentary } = Astro.props;
+---
+
+<blockquote class="artwork-commentary-quote">
+  <p>“{commentary.quote}”</p>
+</blockquote>
+<ul class="artwork-commentary-notes">
+  {commentary.notes.map((note) => (
+    <li>{note}</li>
+  ))}
+</ul>
+<p class="artwork-commentary-source">
+  — {commentary.source.author && `${commentary.source.author}, `}
+  <a href={commentary.source.url} target="_blank" rel="noopener noreferrer">
+    {commentary.source.title}
+  </a>{' '}
+  ({commentary.source.publication})
+</p>
