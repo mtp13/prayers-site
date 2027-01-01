@@ -23,7 +23,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
     "@fontsource-variable/lora": "^5.3.1",
-    "astro": "^7.4.13",
+    "astro": "^7.5.4",
     "marked": "^18.4.2"
   },
   "devDependencies": {
