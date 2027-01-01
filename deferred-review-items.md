@@ -28,3 +28,26 @@ status, why it was deferred, and what to do about it.
   `vercel --prod` or a deploy hook still consumes the daily budget, and this
   project has no deploy hooks configured.
 - **Do:** Count CLI deploys and hooks against the budget by hand.
+
+---
+
+## PR #34 — Deferred Items (Artwork Commentary Review)
+
+### Artwork commentary
+
+#### D-3 — Richer commentary source for *Christ in the Temple* (Hofmann, 1881)
+
+- **Where:** `src/lib/mystery-artwork.ts` (`finding_in_the_temple`).
+- **Status:** Deferred.
+- **Impact:** Only 2 brief notes are currently included from `bible.gallery`,
+  compared to 3 visual/theological notes on the other 19 mysteries.
+- **Do:** Replace with a longer published Catholic/art-history commentary when
+  a suitable HTTP 200 source is found.
+
+#### D-4 — Duplicate info-icon SVG in `MysteryArtwork.astro`
+
+- **Where:** `src/components/MysteryArtwork.astro`.
+- **Status:** Deferred (minor).
+- **Impact:** The 15-line circled `i` `<svg>` is repeated between the inline
+  and dialog toggle buttons.
+- **Do:** Extract to a tiny shared component if another toggle reuses it.

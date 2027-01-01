@@ -153,7 +153,22 @@ test('sacred artwork toggles, persists across mysteries, and opens full screen',
   await dialogCommentaryToggle.click();
   await expect(dialogCommentaryToggle).toHaveAttribute('aria-expanded', 'true');
   await expect(dialogCommentary).toBeVisible();
-  await expect(dialog.locator('.artwork-dialog-stage img')).toBeVisible();
+  const dialogImg = dialog.locator('.artwork-dialog-stage img');
+  await expect(dialogImg).toBeVisible();
+
+  const [bodyBox, imgBox, commentaryBox] = await Promise.all([
+    dialog.locator('.artwork-dialog-body').boundingBox(),
+    dialogImg.boundingBox(),
+    dialogCommentary.boundingBox(),
+  ]);
+  expect(bodyBox && imgBox && commentaryBox).toBeTruthy();
+  if (isWide) {
+    expect(imgBox!.x + imgBox!.width).toBeLessThanOrEqual(commentaryBox!.x + 1);
+  } else {
+    expect(imgBox!.y).toBeGreaterThanOrEqual(bodyBox!.y - 1);
+    expect(imgBox!.y + imgBox!.height).toBeLessThanOrEqual(commentaryBox!.y + 1);
+  }
+
   await dialogCommentaryToggle.click();
   await expect(dialogCommentaryToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(dialogCommentary).toBeHidden();
